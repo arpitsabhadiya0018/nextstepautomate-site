@@ -1,0 +1,361 @@
+{
+  "name": "Dynamic profile banner",
+  "nodes": [
+    {
+      "name": "On clicking 'execute'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        260,
+        210
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "id": "0cccdb70-f2a8-5cf6-bfa0-ef15475806c3"
+    },
+    {
+      "name": "Fetch new followers",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        210
+      ],
+      "parameters": {
+        "url": "https://api.twitter.com/2/users/{YOUR_USER_ID}/followers?user.fields=profile_image_url&max_results=3",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "typeVersion": 1,
+      "id": "8ce46462-a45a-5d6d-b922-dde7d2e458a6"
+    },
+    {
+      "name": "Item Lists",
+      "type": "n8n-nodes-base.itemLists",
+      "position": [
+        660,
+        210
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1,
+      "id": "253a8824-05b3-506e-98c9-bd7d9a56b8b9"
+    },
+    {
+      "name": "Function",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        1660,
+        210
+      ],
+      "parameters": {
+        "functionCode": "const binary = {};\nfor (let i=0; i < items.length; i++) {\n binary[`data${i}`] = items[i].binary.avatar;\n}\n\nreturn [\n {\n json: {\n numIcons: items.length,\n },\n binary,\n }\n];\n"
+      },
+      "typeVersion": 1,
+      "id": "262cc5a5-8f54-54ce-a8d5-ec5fe933dc71"
+    },
+    {
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1910,
+        110
+      ],
+      "parameters": {
+        "mode": "mergeByIndex"
+      },
+      "typeVersion": 1,
+      "id": "18a55461-4719-5a3e-8c3e-18c12bbd2f36"
+    },
+    {
+      "name": "Fetching images",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        860,
+        210
+      ],
+      "parameters": {
+        "url": "={{$json[\"profile_image_url\"].replace('normal','400x400')}}",
+        "options": {},
+        "responseFormat": "file",
+        "dataPropertyName": "avatar"
+      },
+      "typeVersion": 1,
+      "id": "8f38e1dd-2568-5eda-a667-5e35a139168e"
+    },
+    {
+      "name": "Fetch bg",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1660,
+        -40
+      ],
+      "parameters": {
+        "url": "{TEMPLATE_IMAGE_URL}",
+        "options": {},
+        "responseFormat": "file",
+        "dataPropertyName": "bg"
+      },
+      "typeVersion": 1,
+      "id": "b9f3789b-d86c-53dd-abae-67cc4e024c4e"
+    },
+    {
+      "name": "Resize",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        1060,
+        210
+      ],
+      "parameters": {
+        "width": 200,
+        "height": 200,
+        "options": {},
+        "operation": "resize",
+        "dataPropertyName": "avatar"
+      },
+      "typeVersion": 1,
+      "id": "a6f05f31-f4a8-582f-9700-b65346fd8ed7"
+    },
+    {
+      "name": "Crop",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        1260,
+        210
+      ],
+      "parameters": {
+        "options": {
+          "format": "png"
+        },
+        "operation": "multiStep",
+        "operations": {
+          "operations": [
+            {
+              "width": 200,
+              "height": 200,
+              "operation": "create",
+              "backgroundColor": "#000000ff"
+            },
+            {
+              "color": "#ffffff00",
+              "operation": "draw",
+              "primitive": "circle",
+              "endPositionX": 25,
+              "endPositionY": 50,
+              "startPositionX": 100,
+              "startPositionY": 100
+            },
+            {
+              "operator": "In",
+              "operation": "composite",
+              "dataPropertyNameComposite": "avatar"
+            }
+          ]
+        },
+        "dataPropertyName": "avatar"
+      },
+      "typeVersion": 1,
+      "id": "fd599555-6a87-5b43-ab03-d18231b049e5"
+    },
+    {
+      "name": "Edit Image",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        2110,
+        110
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "multiStep",
+        "operations": {
+          "operations": [
+            {
+              "operation": "composite",
+              "positionX": 1000,
+              "positionY": 375,
+              "dataPropertyNameComposite": "data0"
+            },
+            {
+              "operation": "composite",
+              "positionX": 1100,
+              "positionY": 375,
+              "dataPropertyNameComposite": "data1"
+            },
+            {
+              "operation": "composite",
+              "positionX": 1200,
+              "positionY": 375,
+              "dataPropertyNameComposite": "data2"
+            }
+          ]
+        },
+        "dataPropertyName": "bg"
+      },
+      "typeVersion": 1,
+      "id": "2cde3b7d-3901-58b1-afde-9a6d21b5962f"
+    },
+    {
+      "name": "Resize1",
+      "type": "n8n-nodes-base.editImage",
+      "position": [
+        1450,
+        210
+      ],
+      "parameters": {
+        "width": 75,
+        "height": 75,
+        "options": {},
+        "operation": "resize",
+        "dataPropertyName": "avatar"
+      },
+      "typeVersion": 1,
+      "id": "7b4d0f25-a844-52ab-b296-7167b5814b9a"
+    },
+    {
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2310,
+        110
+      ],
+      "parameters": {
+        "url": "https://api.twitter.com/1.1/account/update_profile_banner.json",
+        "options": {
+          "bodyContentType": "multipart-form-data"
+        },
+        "requestMethod": "POST",
+        "authentication": "oAuth1",
+        "jsonParameters": true,
+        "sendBinaryData": true,
+        "binaryPropertyName": "banner:bg"
+      },
+      "typeVersion": 1,
+      "id": "3186efde-f2a6-5ea9-bbae-66840e5d3a6f"
+    }
+  ],
+  "connections": {
+    "Crop": {
+      "main": [
+        [
+          {
+            "node": "Resize1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resize": {
+      "main": [
+        [
+          {
+            "node": "Crop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resize1": {
+      "main": [
+        [
+          {
+            "node": "Function",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch bg": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Function": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Image": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Item Lists": {
+      "main": [
+        [
+          {
+            "node": "Fetching images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetching images": {
+      "main": [
+        [
+          {
+            "node": "Resize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch new followers": {
+      "main": [
+        [
+          {
+            "node": "Item Lists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Fetch new followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
