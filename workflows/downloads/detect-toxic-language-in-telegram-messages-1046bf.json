@@ -1,0 +1,146 @@
+{
+  "name": "Telegram language moderation",
+  "nodes": [
+    {
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        600,
+        300
+      ],
+      "parameters": {
+        "updates": [
+          "message",
+          "edited_message",
+          "channel_post",
+          "edited_channel_post"
+        ],
+        "additionalFields": {}
+      },
+      "typeVersion": 1,
+      "id": "88dc065f-bc87-5709-aa2f-8ea7267bfc86"
+    },
+    {
+      "name": "Google Perspective",
+      "type": "n8n-nodes-base.googlePerspective",
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "text": "={{$json[\"message\"][\"text\"]}}",
+        "options": {
+          "languages": "en"
+        },
+        "requestedAttributesUi": {
+          "requestedAttributesValues": [
+            {
+              "attributeName": "identity_attack"
+            },
+            {
+              "attributeName": "threat"
+            },
+            {
+              "attributeName": "profanity"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1,
+      "id": "5912413b-ef80-5eb1-9b16-5459742b9514"
+    },
+    {
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1000,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json[\"attributeScores\"][\"PROFANITY\"][\"summaryScore\"][\"value\"]}}",
+              "value2": 0.7,
+              "operation": "larger"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1,
+      "id": "31164657-61cc-55c7-afd7-4e3a54db795c"
+    },
+    {
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1200,
+        150
+      ],
+      "parameters": {
+        "text": "I don't tolerate toxic language!",
+        "chatId": "={{$node[\"Telegram Trigger\"].json[\"message\"][\"chat\"][\"id\"]}}",
+        "additionalFields": {
+          "reply_to_message_id": "={{$node[\"Telegram Trigger\"].json[\"message\"][\"message_id\"]}}"
+        }
+      },
+      "typeVersion": 1,
+      "id": "632e2044-3ea9-5515-a6d3-efacf9b47546"
+    },
+    {
+      "name": "NoOp",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1200,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "id": "025e297f-0054-58a0-951d-cbba60efa336"
+    }
+  ],
+  "connections": {
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Perspective",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Perspective": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

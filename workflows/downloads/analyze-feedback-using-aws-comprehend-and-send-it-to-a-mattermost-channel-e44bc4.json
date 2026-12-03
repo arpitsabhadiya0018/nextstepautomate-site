@@ -1,0 +1,124 @@
+{
+  "name": "AWS feedback analysis",
+  "nodes": [
+    {
+      "name": "Mattermost",
+      "type": "n8n-nodes-base.mattermost",
+      "position": [
+        810,
+        300
+      ],
+      "parameters": {
+        "message": "=You got new feedback with a score of {{$json[\"SentimentScore\"][\"Negative\"]}}. Here is what it says:{{$node[\"Typeform Trigger\"].json[\"What did you think about the event?\"]}}",
+        "channelId": "YOUR_CHANNEL_ID",
+        "attachments": [],
+        "otherOptions": {}
+      },
+      "typeVersion": 1,
+      "id": "7ad95f23-64dd-5dc5-9726-0b4d4286c867"
+    },
+    {
+      "name": "NoOp",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        800,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "id": "a33bc849-f035-547d-9514-390abc5aa833"
+    },
+    {
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        600,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "number": [],
+          "string": [
+            {
+              "value1": "={{$json[\"Sentiment\"]}}",
+              "value2": "NEGATIVE"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1,
+      "id": "d45db069-d4ea-514a-b4e3-642e8368eabd"
+    },
+    {
+      "name": "AWS Comprehend",
+      "type": "n8n-nodes-base.awsComprehend",
+      "position": [
+        400,
+        400
+      ],
+      "parameters": {
+        "text": "={{$json[\"What did you think about the event?\"]}}",
+        "operation": "detectSentiment"
+      },
+      "typeVersion": 1,
+      "id": "f7bfcf7c-ae0c-5d46-aab5-6a0beefc6870"
+    },
+    {
+      "name": "Typeform Trigger",
+      "type": "n8n-nodes-base.typeformTrigger",
+      "position": [
+        200,
+        400
+      ],
+      "parameters": {
+        "formId": "DuJHEGW5"
+      },
+      "typeVersion": 1,
+      "id": "51ed12e0-0292-5ff8-a040-fe68dbd859b7"
+    }
+  ],
+  "connections": {
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Mattermost",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AWS Comprehend": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Typeform Trigger": {
+      "main": [
+        [
+          {
+            "node": "AWS Comprehend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

@@ -1,461 +1,353 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NextStep Automate | AI Agents &amp; Workflow Automation for UK Businesses</title>
-<meta name="description" content="NextStep Automate designs and builds AI agents and workflow automations for UK business owners. Cut repetitive admin, respond faster and scale without adding headcount. Book a free automation audit." />
-<meta name="theme-color" content="#010820" />
-<meta property="og:title" content="NextStep Automate | AI &amp; Workflow Automation" />
-<meta property="og:description" content="AI agents and workflow automation that give UK teams their hours back. Book a free automation audit." />
-<meta property="og:url" content="https://nextstepautomate.com" />
-<meta property="og:type" content="website" />
-<link rel="canonical" href="https://nextstepautomate.com/" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23010820'/%3E%3Cpath d='M32 20V11' stroke='%2300f5ff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='9' r='5' fill='%2300f5ff'/%3E%3Crect x='10' y='20' width='44' height='32' rx='16' fill='%23fff'/%3E%3Crect x='16' y='26' width='32' height='20' rx='10' fill='%23010820'/%3E%3Ccircle cx='25' cy='36' r='4' fill='%2300f5ff'/%3E%3Ccircle cx='39' cy='36' r='4' fill='%2300f5ff'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NextStep Automate | Custom AI agents &amp; workflow automation</title>
+<meta content="Custom AI agents and workflow automation for business teams. Book a free demo or explore the free n8n workflow library." name="description"/>
+<meta content="#101e2a" name="theme-color"/>
+<meta content="NextStep Automate | AI &amp; Workflow Automation" property="og:title"/>
+<meta content="Custom AI agents and workflow automation for business teams. Book a free demo or explore the free n8n workflow library." property="og:description"/>
+<meta content="https://nextstepautomate.com" property="og:url"/>
+<meta content="website" property="og:type"/>
+<link href="https://nextstepautomate.com/" rel="canonical"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23010820'/%3E%3Cpath d='M32 20V11' stroke='%2300f5ff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='9' r='5' fill='%2300f5ff'/%3E%3Crect x='10' y='20' width='44' height='32' rx='16' fill='%23fff'/%3E%3Crect x='16' y='26' width='32' height='20' rx='10' fill='%23010820'/%3E%3Ccircle cx='25' cy='36' r='4' fill='%2300f5ff'/%3E%3Ccircle cx='39' cy='36' r='4' fill='%2300f5ff'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/site.css" />
-</head>
-<body data-page="home">
-
+<link href="assets/site.css" rel="stylesheet"/>
+<link href="assets/studio.css" rel="stylesheet"/><meta content="https://nextstepautomate.com/assets/workflow-preview.png" property="og:image"/><meta content="NextStep Automate workflow library" property="og:image:alt"/></head>
+<body data-page="home"><a class="skip" href="#main-content">Skip to content</a>
 <!-- Reusable Nova (AI agent) graphic -->
 <template id="novaTpl">
-  <div class="nova" aria-hidden="true">
-    <svg viewBox="0 0 200 236">
-      <defs>
-        <radialGradient id="__ID__shine" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfeaf5"/></radialGradient>
-      </defs>
-      <ellipse class="shadow" cx="100" cy="226" rx="44" ry="7" fill="rgba(0,232,245,.35)"/>
-      <g class="float">
-        <g class="arm-l"><path d="M64 168 Q40 172 32 196" stroke="#00e8f5" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="31" cy="199" r="9" fill="#00e8f5"/></g>
-        <g class="arm-r"><path d="M136 168 Q160 172 168 196" stroke="#00e8f5" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="169" cy="199" r="9" fill="#00e8f5"/></g>
-        <rect x="62" y="146" width="76" height="62" rx="26" fill="url(#__ID__shine)"/>
-        <circle cx="100" cy="177" r="13" fill="#010820"/>
-        <circle class="chest" cx="100" cy="177" r="6" fill="#00e8f5"/>
-        <path d="M100 46V22" stroke="#00e8f5" stroke-width="7" stroke-linecap="round"/>
-        <circle class="antenna-ball" cx="100" cy="16" r="11" fill="#00e8f5"/>
-        <rect x="24" y="78" width="20" height="40" rx="10" fill="url(#__ID__shine)"/>
-        <rect x="156" y="78" width="20" height="40" rx="10" fill="url(#__ID__shine)"/>
-        <rect x="36" y="44" width="128" height="100" rx="46" fill="url(#__ID__shine)"/>
-        <rect x="50" y="60" width="100" height="68" rx="34" fill="#010820"/>
-        <g class="eyes"><g class="lids"><circle cx="80" cy="94" r="12" fill="#00e8f5"/><circle cx="120" cy="94" r="12" fill="#00e8f5"/></g></g>
-      </g>
-    </svg>
-  </div>
+<div aria-hidden="true" class="nova">
+<svg viewbox="0 0 200 236">
+<defs>
+<radialgradient cx="35%" cy="25%" id="__ID__shine" r="80%"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#dfeaf5"></stop></radialgradient>
+</defs>
+<ellipse class="shadow" cx="100" cy="226" fill="rgba(0,232,245,.35)" rx="44" ry="7"></ellipse>
+<g class="float">
+<g class="arm-l"><path d="M64 168 Q40 172 32 196" fill="none" stroke="#00e8f5" stroke-linecap="round" stroke-width="7"></path><circle cx="31" cy="199" fill="#00e8f5" r="9"></circle></g>
+<g class="arm-r"><path d="M136 168 Q160 172 168 196" fill="none" stroke="#00e8f5" stroke-linecap="round" stroke-width="7"></path><circle cx="169" cy="199" fill="#00e8f5" r="9"></circle></g>
+<rect fill="url(#__ID__shine)" height="62" rx="26" width="76" x="62" y="146"></rect>
+<circle cx="100" cy="177" fill="#010820" r="13"></circle>
+<circle class="chest" cx="100" cy="177" fill="#00e8f5" r="6"></circle>
+<path d="M100 46V22" stroke="#00e8f5" stroke-linecap="round" stroke-width="7"></path>
+<circle class="antenna-ball" cx="100" cy="16" fill="#00e8f5" r="11"></circle>
+<rect fill="url(#__ID__shine)" height="40" rx="10" width="20" x="24" y="78"></rect>
+<rect fill="url(#__ID__shine)" height="40" rx="10" width="20" x="156" y="78"></rect>
+<rect fill="url(#__ID__shine)" height="100" rx="46" width="128" x="36" y="44"></rect>
+<rect fill="#010820" height="68" rx="34" width="100" x="50" y="60"></rect>
+<g class="eyes"><g class="lids"><circle cx="80" cy="94" fill="#00e8f5" r="12"></circle><circle cx="120" cy="94" fill="#00e8f5" r="12"></circle></g></g>
+</g>
+</svg>
+</div>
 </template>
-
 <header class="topbar" id="top">
-  <div class="container nav">
-    <a href="#top" class="brand" aria-label="NextStep Automate home"><img src="assets/logo.png" alt="NextStep Automate – AI &amp; Workflow Automation" width="320" height="137" /></a>
-    <nav class="nav-links" aria-label="Primary">
-      <div class="nav-dd" id="navServices">
-        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="servicesDropdown" data-section="services">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="nav-dd-menu" id="servicesDropdown" role="menu">
-          <a href="services/custom-ai-agents.html" role="menuitem">Custom AI Agents</a>
-          <a href="services/workflow-automation.html" role="menuitem">Workflow Automation</a>
-          <a href="services/lead-sales-automation.html" role="menuitem">Lead &amp; Sales Automation</a>
-          <a href="services/ai-chat-customer-support.html" role="menuitem">AI Chat &amp; Customer Support</a>
-          <a href="services/document-data-processing.html" role="menuitem">Document &amp; Data Processing</a>
-          <a href="services/reporting-dashboards.html" role="menuitem">Reporting &amp; Dashboards</a>
-        </div>
-      </div>
-      <a href="#demo">Use cases</a>
-      <a href="#process">How it works</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-cyan btn-sm" href="#contact">Book a free demo</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </div>
-  </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-    <div class="mob-dd" id="mobServices">
-      <button type="button" class="mob-dd-btn" aria-expanded="false" aria-controls="mobServicesMenu"><span>Services</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>  
-      <div class="mob-dd-menu" id="mobServicesMenu">
-        <a href="services/custom-ai-agents.html">Custom AI Agents</a>
-        <a href="services/workflow-automation.html">Workflow Automation</a>
-        <a href="services/lead-sales-automation.html">Lead &amp; Sales Automation</a>
-        <a href="services/ai-chat-customer-support.html">AI Chat &amp; Customer Support</a>
-        <a href="services/document-data-processing.html">Document &amp; Data Processing</a>
-        <a href="services/reporting-dashboards.html">Reporting &amp; Dashboards</a>
-      </div>
-    </div>
-    <a href="#demo">Use cases</a>
-    <a href="#process">How it works</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
-    <a class="btn btn-cyan" href="#contact">Book a free demo</a>
-  </nav>
+<div class="container nav">
+<a aria-label="NextStep Automate home" class="brand" href="#top"><img alt="NextStep Automate – AI &amp; Workflow Automation" height="137" src="assets/logo.png" width="320"/></a>
+<nav aria-label="Primary" class="nav-links">
+<div class="nav-dd" id="navServices">
+<button aria-controls="servicesDropdown" aria-expanded="false" class="nav-dd-btn" data-section="services" type="button">Services <svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="nav-dd-menu" id="servicesDropdown">
+<a href="services/custom-ai-agents.html">Custom AI Agents</a>
+<a href="services/workflow-automation.html">Workflow Automation</a>
+<a href="services/lead-sales-automation.html">Lead &amp; Sales Automation</a>
+<a href="services/ai-chat-customer-support.html">AI Chat &amp; Customer Support</a>
+<a href="services/document-data-processing.html">Document &amp; Data Processing</a>
+<a href="services/reporting-dashboards.html">Reporting &amp; Dashboards</a>
+</div>
+</div>
+<a href="#demo">Use cases</a>
+<a href="#process">How it works</a>
+<a href="workflows/index.html">Workflows</a>
+<a href="#faq">FAQ</a>
+</nav>
+<div class="nav-cta">
+<a class="btn btn-cyan btn-sm" href="services/custom-ai-agents.html#contactForm">Book a free demo</a>
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="burger" id="burger"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+<nav aria-label="Mobile" class="mobile-menu" id="mobileMenu">
+<div class="mob-dd" id="mobServices">
+<button aria-controls="mobServicesMenu" aria-expanded="false" class="mob-dd-btn" type="button"><span>Services</span><svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="mob-dd-menu" id="mobServicesMenu">
+<a href="services/custom-ai-agents.html">Custom AI Agents</a>
+<a href="services/workflow-automation.html">Workflow Automation</a>
+<a href="services/lead-sales-automation.html">Lead &amp; Sales Automation</a>
+<a href="services/ai-chat-customer-support.html">AI Chat &amp; Customer Support</a>
+<a href="services/document-data-processing.html">Document &amp; Data Processing</a>
+<a href="services/reporting-dashboards.html">Reporting &amp; Dashboards</a>
+</div>
+</div>
+<a href="#demo">Use cases</a>
+<a href="#process">How it works</a>
+<a href="workflows/index.html">Workflows</a>
+<a href="#faq">FAQ</a>
+<a class="btn btn-cyan" href="services/custom-ai-agents.html#contactForm">Book a free demo</a>
+</nav>
 </header>
+<main id="main-content">
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-grid-bg"></div>
+<div class="container hero-inner">
+<div>
+<span class="eyebrow reveal">Workflow automation studio</span>
+<h1>Less admin.<br/>More time for <em>your business.</em></h1>
+<p class="lead reveal d2">We build custom workflows that connect the tools your team already uses. Bring us a process that slows you down, from invoice entry to lead follow-up. We’ll show you how it could run.</p>
+<div class="hero-actions reveal d3">
+<a class="btn btn-cyan" href="services/custom-ai-agents.html#contactForm">Book a free demo</a>
+<a class="btn btn-ghost-dark" href="workflows/index.html">Explore free workflows</a>
+</div>
+<div class="hero-points reveal d3">
+<span><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>Free 30-minute discovery call</span>
+<span><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>Fixed-scope proposals</span>
+<span><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>Works with the tools you already use</span>
+</div>
+</div>
+<aside aria-label="Invoice extraction workflow" class="blueprint"><div class="board-head"><span>Workflow blueprint</span><span>NSA-001</span></div><h2>Invoice data extraction</h2><ol><li><span class="board-icon"><img alt="" width="28" height="28" src="assets/node-icons/gmail-08c365.svg"/></span><div><strong>Receive an invoice</strong><small>Monitor the accounts inbox</small></div><span class="board-app">Gmail</span></li><li><span class="board-icon"><img alt="" width="28" height="28" src="assets/node-icons/llamaparse.svg"/></span><div><strong>Read the document</strong><small>Parse the invoice attachment</small></div><span class="board-app">LlamaParse</span></li><li><span class="board-icon"><img alt="" width="28" height="28" src="assets/node-icons/openai-96e911.svg"/></span><div><strong>Extract the details</strong><small>Structure the invoice fields</small></div><span class="board-app">OpenAI</span></li><li><span class="board-icon"><img alt="" width="28" height="28" src="assets/node-icons/googlesheets-292b17.svg"/></span><div><strong>Update the ledger</strong><small>Append a reconciliation row</small></div><span class="board-app">Sheets</span></li></ol><a class="board-foot" href="workflows/index.html?q=NSA-001">Explore this workflow <svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="6" rx="1.5" width="6" x="2" y="3"></rect><rect height="6" rx="1.5" width="6" x="16" y="15"></rect><path d="M8 6h6a5 5 0 0 1 5 5v4M5 9v6"></path></svg></a></aside>
+</div>
+</section>
+<!-- INTEGRATIONS -->
+<div aria-label="Tools we integrate with" class="integrations">
+<div class="container">
+<p>Tools we connect</p>
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+</div>
+</div>
+<!-- PROBLEM -->
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+<div class="section-head reveal">
+<span class="kicker">What we build</span>
+<h2>What would you like to automate?</h2>
+<p>Choose a service to see the tools, approval steps and handover involved.</p>
+</div>
+<div class="services-grid">
+<a class="service reveal" href="services/custom-ai-agents.html" id="service-ai-agents">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="5" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><circle cx="9" cy="13" fill="currentColor" r="1.2"></circle><circle cx="15" cy="13" fill="currentColor" r="1.2"></circle></svg></div>
+<h3>Custom AI Agents</h3>
+<p>AI assistants configured for your processes that research, draft, qualify, summarise and take action across your tools.</p>
+<ul><li>Inbox triage &amp; email drafting</li><li>Lead research &amp; qualification</li><li>Internal knowledge assistants</li></ul>
+<span class="service-cta">Explore Custom AI Agents <span aria-hidden="true">→</span></span>
+</a>
+<a class="service reveal d1" href="services/workflow-automation.html" id="service-workflow-automation">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="5" cy="6" r="2.2"></circle><circle cx="19" cy="6" r="2.2"></circle><circle cx="12" cy="18" r="2.2"></circle><path d="M7.2 6h9.6M6.2 8l4.6 8M17.8 8l-4.6 8"></path></svg></div>
+<h3>Workflow Automation</h3>
+<p>End-to-end automations that move data between your apps reliably – built on n8n, Make, Zapier or custom Python.</p>
+<ul><li>CRM, inbox &amp; spreadsheet sync</li><li>Approvals &amp; notifications</li><li>Error alerts &amp; monitoring</li></ul>
+<span class="service-cta">Explore Workflow Automation <span aria-hidden="true">→</span></span>
+</a>
+<a class="service reveal d2" href="services/lead-sales-automation.html" id="service-lead-sales">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"></path><path d="M14 8h6v6"></path></svg></div>
+<h3>Lead &amp; Sales Automation</h3>
+<p>Capture, enrich and respond to every enquiry in minutes – then follow up automatically until they book.</p>
+<ul><li>Instant lead response</li><li>Automated follow-up sequences</li><li>Pipeline updates in your CRM</li></ul>
+<span class="service-cta">Explore Lead &amp; Sales Automation <span aria-hidden="true">→</span></span>
+</a>
+<a class="service reveal" href="services/ai-chat-customer-support.html" id="service-ai-support">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path><path d="M8.5 11h7M8.5 14h4"></path></svg></div>
+<h3>AI Chat &amp; Customer Support</h3>
+<p>24/7 assistants on your website, WhatsApp or email that answer FAQs, book appointments and hand over to a human when needed.</p>
+<ul><li>Website &amp; WhatsApp chat</li><li>Appointment booking</li><li>Smart human hand-off</li></ul>
+<span class="service-cta">Explore AI Chat &amp; Support <span aria-hidden="true">→</span></span>
+</a>
+<a class="service reveal d1" href="services/document-data-processing.html" id="service-document-data">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></div>
+<h3>Document &amp; Data Processing</h3>
+<p>Extract data from invoices, CVs, forms and PDFs automatically, validate it and push it into the right system.</p>
+<ul><li>Invoice &amp; receipt capture</li><li>CV &amp; form parsing</li><li>Data clean-up &amp; validation</li></ul>
+<span class="service-cta">Explore Document Processing <span aria-hidden="true">→</span></span>
+</a>
+<a class="service reveal d2" href="services/reporting-dashboards.html" id="service-reporting">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg></div>
+<h3>Reporting &amp; Dashboards</h3>
+<p>Automated daily and weekly reports that pull numbers from every system into one clear view – delivered to your inbox or Slack.</p>
+<ul><li>KPI dashboards</li><li>Scheduled reports</li><li>AI-written summaries</li></ul>
+<span class="service-cta">Explore Reporting &amp; Dashboards <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</div>
+</section>
+<!-- DEMO / USE CASES -->
+<section class="dark" id="demo">
+<div class="container">
+<div class="section-head reveal">
+<span class="kicker">See it in action</span>
+<h2>See a workflow run, step by step.</h2>
+<p>Choose a business scenario and run it with sample data.</p>
+</div>
+<div class="demo-wrap">
+<div class="demo-tabs reveal" id="demoTabs" role="tablist"></div>
+<div class="demo-panel reveal d1">
+<div class="demo-top">
+<div><h3 id="demoTitle">Lead capture &amp; follow-up</h3><p id="demoSub"></p></div>
+<button class="btn btn-cyan btn-sm" id="runBtn"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M7 5v14l12-7z"></path></svg>Run workflow</button>
+</div>
+<div class="flow" id="flow"></div>
+<div aria-live="polite" class="console" id="console"></div>
+<div class="demo-result" id="demoResult"></div>
+<p class="demo-note">Demonstration using sample data. Example timings are illustrative and vary by business.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- PROCESS -->
+<section id="process">
+<div class="container">
+<div class="section-head center reveal">
+<span class="kicker">How it works</span>
+<h2>From manual work to live automation in four steps.</h2>
+<p>A clear, low-risk process. You'll know exactly what's being built, why, and what it will save before any build work starts.</p>
+</div>
+<div class="steps">
+<div class="step reveal"><div class="n">1</div><h3>Free automation audit</h3><p>A 30-minute call to understand your business, your tools and where time is being lost.</p><div class="meta">Free · No obligation</div></div>
+<div class="step reveal d1"><div class="n">2</div><h3>Blueprint &amp; proposal</h3><p>We map your workflows, identify the highest-value automations and send a fixed-scope proposal.</p><div class="meta">Clear scope &amp; timeline</div></div>
+<div class="step reveal d2"><div class="n">3</div><h3>Build &amp; test</h3><p>We build your automations and AI agents, test them against real scenarios and refine with your team.</p><div class="meta">Regular progress updates</div></div>
+<div class="step reveal d3"><div class="n">4</div><h3>Launch &amp; support</h3><p>We go live, train your team, hand over documentation and keep everything monitored and improving.</p><div class="meta">Ongoing support available</div></div>
+</div>
+</div>
+</section>
+<!-- CALCULATOR -->
+<section id="savings" style="padding-top:0">
+<div class="container">
+<div class="section-head reveal">
+<span class="kicker">Savings estimator</span>
+<h2>What could automation give back to you?</h2>
+<p>Move the sliders to get a rough idea of the time and cost your business could reclaim.</p>
+</div>
+<div class="calc">
+<div class="calc-controls reveal">
+<div class="range"><label for="rHours">Hours per person spent on repetitive tasks each week <output id="oHours">10</output></label><input id="rHours" max="40" min="1" type="range" value="10"/></div>
+<div class="range"><label for="rTeam">People doing these tasks <output id="oTeam">4</output></label><input id="rTeam" max="50" min="1" type="range" value="4"/></div>
+<div class="range"><label for="rCover">Share of that work we could automate <output id="oCover">50%</output></label><input id="rCover" max="90" min="10" step="5" type="range" value="50"/></div>
+<div class="range"><label for="rRate"><span>Average hourly staff cost (<span id="rateCurrency">USD</span>)</span> <output id="oRate">$22</output></label><input id="rRate" max="80" min="12" type="range" value="22"/></div>
+</div>
+<div class="calc-board reveal d1">
+<div>
+<div class="lbl">Estimated yearly saving</div>
+<div class="big" id="cYear">$22,880</div>
+<div class="sub">in staff time that could go back into growth.</div>
+<div class="calc-stats">
+<div><b id="cWeek">20 hrs</b><span>saved every week</span></div>
+<div><b id="cMonth">87 hrs</b><span>saved every month</span></div>
+<div><b id="cYearHrs">1,040 hrs</b><span>saved every year</span></div>
+<div><b id="cFte">0.6 FTE</b><span>full-time equivalent</span></div>
+</div>
+</div>
+<div class="calc-foot">
+<small>Illustrative estimate only. Actual results depend on your processes, data and tools.</small>
+<a class="btn btn-cyan btn-sm" href="services/custom-ai-agents.html#contactForm">Get my real numbers</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- WHY US -->
+<section id="approach" style="padding-top:0">
+<div class="container">
+<div class="section-head reveal">
+<span class="kicker">Why NextStep Automate</span>
+<h2>Built properly. Handed over clearly. Supported long-term.</h2>
+</div>
+<div class="why-grid reveal">
+<div class="why"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><h3>Human in the loop</h3><p>Approvals stay in place wherever accuracy, money or customer relationships are on the line.</p></div>
+<div class="why"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><h3>GDPR-conscious by design</h3><p>We follow UK GDPR principles: minimal data, secure credentials, and access only to what each workflow needs.</p></div>
+<div class="why"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"></path></svg><h3>Tool-agnostic</h3><p>We work with your existing stack – Google, Microsoft 365, HubSpot, Xero, Slack and more – instead of forcing a new one.</p></div>
+<div class="why"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"></path><path d="M8 7h6M8 11h6"></path></svg><h3>Documented handover</h3><p>Every automation comes with clear documentation and training, so you're never locked in or left guessing.</p></div>
+<div class="why"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"></path></svg><h3>Monitored &amp; maintained</h3><p>Ongoing monitoring, fixes and improvements so your workflows keep running as your business changes.</p></div>
+<div class="why"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><h3>Fast, focused delivery</h3><p>We start with the quick wins that save the most time, so you see value early instead of waiting months.</p></div>
+</div>
+</div>
+</section>
 
-<main>
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-grid-bg"></div>
-    <div class="container hero-inner">
-      <div>
-        <span class="eyebrow reveal"><span class="pulse"></span>AI agents &amp; workflow automation for UK businesses</span>
-        <h1 class="reveal d1">Automate the busywork.<br/>Grow the <span class="hl">business.</span></h1>
-        <p class="lead reveal d2">We design and build AI agents and automated workflows that handle the repetitive admin – lead follow-ups, data entry, invoicing, reporting and customer replies – so you and your team can focus on the work that actually moves the needle.</p>
-        <div class="hero-actions reveal d3">
-          <a class="btn btn-cyan" href="#contact">Book a free automation audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost-dark" href="#demo">See it in action</a>
-        </div>
-        <div class="hero-points reveal d3">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free 30-minute discovery call</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fixed-scope proposals</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Works with the tools you already use</span>
-        </div>
-      </div>
-      <div class="hub reveal d2" id="hub" aria-label="Nova, our AI agent, connecting your business apps">
-        <div class="hub-ring"></div><div class="hub-ring r2"></div><div class="hub-glow"></div>
-        <svg class="hub-lines" id="hubLines" aria-hidden="true"></svg>
-        <div class="hub-nova" id="hubNova"></div>
-        <div class="hub-caption"><span class="dot"></span><b>Nova</b> is syncing your apps…</div>
-      </div>
-    </div>
-  </section>
 
-  <!-- INTEGRATIONS -->
-  <div class="integrations" aria-label="Tools we integrate with">
-    <div class="container">
-      <p>Connects with the tools your team already uses – and hundreds more via n8n, Make &amp; APIs.</p>
-      <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
-    </div>
-  </div>
-
-  <!-- PROBLEM -->
-  <section id="why">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">The hidden cost of manual work</span>
-        <h2>Your team wasn't hired to copy and paste.</h2>
-        <p>In most small and mid-sized businesses, hours disappear every week into the same repeatable tasks. That's time not spent on customers, sales or growth.</p>
-      </div>
-      <div class="pain-grid">
-        <div class="pain reveal"><div class="num">Hours<span>/wk</span></div><h3>Lost to admin</h3><p>Re-typing data between your CRM, inbox, spreadsheets and accounting software – and fixing the mistakes that come with it.</p></div>
-        <div class="pain reveal d1"><div class="num">Slow<span>.</span></div><h3>Missed leads &amp; replies</h3><p>Enquiries that wait hours (or days) for a response go cold. Speed-to-lead is often the difference between winning and losing the job.</p></div>
-        <div class="pain reveal d2"><div class="num">Stuck<span>.</span></div><h3>Growth means hiring</h3><p>Without automation, more customers means more admin – and more headcount. Automation lets you scale output without scaling overheads.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">What we build</span>
-        <h2>Practical AI &amp; automation, built around your business.</h2>
-        <p>No generic chatbots or empty AI promises. We map how your business actually runs, then automate the parts that slow you down – with humans kept in control where it matters.</p>
-      </div>
-      <div class="services-grid">
-        <a class="service reveal" href="services/custom-ai-agents.html" id="service-ai-agents">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="5"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1.2" fill="currentColor"/><circle cx="15" cy="13" r="1.2" fill="currentColor"/></svg></div>
-          <h3>Custom AI Agents</h3>
-          <p>AI assistants trained on your processes that research, draft, qualify, summarise and take action across your tools.</p>
-          <ul><li>Inbox triage &amp; email drafting</li><li>Lead research &amp; qualification</li><li>Internal knowledge assistants</li></ul>
-          <span class="service-cta">Explore Custom AI Agents <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="service reveal d1" href="services/workflow-automation.html" id="service-workflow-automation">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.2 8l4.6 8M17.8 8l-4.6 8"/></svg></div>
-          <h3>Workflow Automation</h3>
-          <p>End-to-end automations that move data between your apps reliably – built on n8n, Make, Zapier or custom Python.</p>
-          <ul><li>CRM, inbox &amp; spreadsheet sync</li><li>Approvals &amp; notifications</li><li>Error alerts &amp; monitoring</li></ul>
-          <span class="service-cta">Explore Workflow Automation <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="service reveal d2" href="services/lead-sales-automation.html" id="service-lead-sales">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div>
-          <h3>Lead &amp; Sales Automation</h3>
-          <p>Capture, enrich and respond to every enquiry in minutes – then follow up automatically until they book.</p>
-          <ul><li>Instant lead response</li><li>Automated follow-up sequences</li><li>Pipeline updates in your CRM</li></ul>
-          <span class="service-cta">Explore Lead &amp; Sales Automation <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="service reveal" href="services/ai-chat-customer-support.html" id="service-ai-support">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
-          <h3>AI Chat &amp; Customer Support</h3>
-          <p>24/7 assistants on your website, WhatsApp or email that answer FAQs, book appointments and hand over to a human when needed.</p>
-          <ul><li>Website &amp; WhatsApp chat</li><li>Appointment booking</li><li>Smart human hand-off</li></ul>
-          <span class="service-cta">Explore AI Chat &amp; Support <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="service reveal d1" href="services/document-data-processing.html" id="service-document-data">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-          <h3>Document &amp; Data Processing</h3>
-          <p>Extract data from invoices, CVs, forms and PDFs automatically, validate it and push it into the right system.</p>
-          <ul><li>Invoice &amp; receipt capture</li><li>CV &amp; form parsing</li><li>Data clean-up &amp; validation</li></ul>
-          <span class="service-cta">Explore Document Processing <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="service reveal d2" href="services/reporting-dashboards.html" id="service-reporting">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
-          <h3>Reporting &amp; Dashboards</h3>
-          <p>Automated daily and weekly reports that pull numbers from every system into one clear view – delivered to your inbox or Slack.</p>
-          <ul><li>KPI dashboards</li><li>Scheduled reports</li><li>AI-written summaries</li></ul>
-          <span class="service-cta">Explore Reporting &amp; Dashboards <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEMO / USE CASES -->
-  <section class="dark" id="demo">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">See it in action</span>
-        <h2>Real workflows for real UK businesses.</h2>
-        <p>Pick a scenario and press run to watch Nova move a task through each step – the same way it would in your business.</p>
-      </div>
-      <div class="demo-wrap">
-        <div class="demo-tabs reveal" id="demoTabs" role="tablist"></div>
-        <div class="demo-panel reveal d1">
-          <div class="demo-top">
-            <div><h3 id="demoTitle">Lead capture &amp; follow-up</h3><p id="demoSub"></p></div>
-            <button class="btn btn-cyan btn-sm" id="runBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Run workflow</button>
-          </div>
-          <div class="flow" id="flow"></div>
-          <div class="console" id="console" aria-live="polite"></div>
-          <div class="demo-result" id="demoResult"></div>
-          <p class="demo-note">Demonstration using sample data. Example timings are illustrative and vary by business.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="kicker">How it works</span>
-        <h2>From manual work to live automation in four steps.</h2>
-        <p>A clear, low-risk process. You'll know exactly what's being built, why, and what it will save before any build work starts.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><div class="n">1</div><h3>Free automation audit</h3><p>A 30-minute call to understand your business, your tools and where time is being lost.</p><div class="meta">Free · No obligation</div></div>
-        <div class="step reveal d1"><div class="n">2</div><h3>Blueprint &amp; proposal</h3><p>We map your workflows, identify the highest-value automations and send a fixed-scope proposal.</p><div class="meta">Clear scope &amp; timeline</div></div>
-        <div class="step reveal d2"><div class="n">3</div><h3>Build &amp; test</h3><p>We build your automations and AI agents, test them against real scenarios and refine with your team.</p><div class="meta">Regular progress updates</div></div>
-        <div class="step reveal d3"><div class="n">4</div><h3>Launch &amp; support</h3><p>We go live, train your team, hand over documentation and keep everything monitored and improving.</p><div class="meta">Ongoing support available</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CALCULATOR -->
-  <section id="savings" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Savings estimator</span>
-        <h2>What could automation give back to you?</h2>
-        <p>Move the sliders to get a rough idea of the time and cost your business could reclaim.</p>
-      </div>
-      <div class="calc">
-        <div class="calc-controls reveal">
-          <div class="range"><label for="rHours">Hours per person spent on repetitive tasks each week <output id="oHours">10</output></label><input id="rHours" type="range" min="1" max="40" value="10" /></div>
-          <div class="range"><label for="rTeam">People doing these tasks <output id="oTeam">4</output></label><input id="rTeam" type="range" min="1" max="50" value="4" /></div>
-          <div class="range"><label for="rCover">Share of that work we could automate <output id="oCover">50%</output></label><input id="rCover" type="range" min="10" max="90" step="5" value="50" /></div>
-          <div class="range"><label for="rRate">Average hourly staff cost <output id="oRate">£22</output></label><input id="rRate" type="range" min="12" max="80" value="22" /></div>
-        </div>
-        <div class="calc-board reveal d1">
-          <div>
-            <div class="lbl">Estimated yearly saving</div>
-            <div class="big" id="cYear">£22,880</div>
-            <div class="sub">in staff time that could go back into growth.</div>
-            <div class="calc-stats">
-              <div><b id="cWeek">20 hrs</b><span>saved every week</span></div>
-              <div><b id="cMonth">87 hrs</b><span>saved every month</span></div>
-              <div><b id="cYearHrs">1,040 hrs</b><span>saved every year</span></div>
-              <div><b id="cFte">0.6 FTE</b><span>full-time equivalent</span></div>
-            </div>
-          </div>
-          <div class="calc-foot">
-            <small>Illustrative estimate only. Actual results depend on your processes, data and tools.</small>
-            <a class="btn btn-cyan btn-sm" href="#contact">Get my real numbers</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY US -->
-  <section id="approach" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Why NextStep Automate</span>
-        <h2>Built properly. Handed over clearly. Supported long-term.</h2>
-      </div>
-      <div class="why-grid reveal">
-        <div class="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>Human in the loop</h3><p>Approvals stay in place wherever accuracy, money or customer relationships are on the line.</p></div>
-        <div class="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>GDPR-conscious by design</h3><p>We follow UK GDPR principles: minimal data, secure credentials, and access only to what each workflow needs.</p></div>
-        <div class="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg><h3>Tool-agnostic</h3><p>We work with your existing stack – Google, Microsoft 365, HubSpot, Xero, Slack and more – instead of forcing a new one.</p></div>
-        <div class="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h6M8 11h6"/></svg><h3>Documented handover</h3><p>Every automation comes with clear documentation and training, so you're never locked in or left guessing.</p></div>
-        <div class="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><h3>Monitored &amp; maintained</h3><p>Ongoing monitoring, fixes and improvements so your workflows keep running as your business changes.</p></div>
-        <div class="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Fast, focused delivery</h3><p>We start with the quick wins that save the most time, so you see value early instead of waiting months.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <!-- IMPORTANT: The quotes below are SAMPLE placeholders to show the layout.
-       Replace them with real, approved client testimonials (and remove the "Sample" flags) before going live. -->
-  <section class="dark" id="testimonials">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="kicker">What clients say</span>
-        <h2>Trusted by business owners who want their time back.</h2>
-      </div>
-      <div class="t-grid">
-        <article class="t-card reveal"><span class="flag">Sample</span><div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div><blockquote>“Every enquiry now gets a reply within minutes and lands straight in our CRM. We've stopped losing leads over the weekend, and my team isn't buried in inbox admin on Monday mornings.”</blockquote><div class="who"><div class="av">JM</div><div><b>Director</b><span>Recruitment agency, Manchester</span></div></div></article>
-        <article class="t-card reveal d1"><span class="flag">Sample</span><div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div><blockquote>“Invoice chasing used to eat half a day every week. Now overdue reminders go out automatically and I only step in for the exceptions. Cash flow has never been smoother.”</blockquote><div class="who"><div class="av">SP</div><div><b>Founder</b><span>Accountancy practice, Leeds</span></div></div></article>
-        <article class="t-card reveal d2"><span class="flag">Sample</span><div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div><blockquote>“They took time to understand how we actually work before building anything. The AI assistant handles viewing requests out of hours and books them straight into the diary.”</blockquote><div class="who"><div class="av">RK</div><div><b>Managing Partner</b><span>Estate agency, London</span></div></div></article>
-        <article class="t-card reveal"><span class="flag">Sample</span><div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div><blockquote>“Our order updates, stock alerts and review requests all run on their own now. It feels like we've added a team member without the overhead.”</blockquote><div class="who"><div class="av">LT</div><div><b>Owner</b><span>E-commerce brand, Bristol</span></div></div></article>
-        <article class="t-card reveal d1"><span class="flag">Sample</span><div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div><blockquote>“Clear communication, a fixed scope and no jargon. The weekly report that used to take me two hours now arrives in my inbox every Monday at 8am.”</blockquote><div class="who"><div class="av">AH</div><div><b>Operations Manager</b><span>Logistics company, Birmingham</span></div></div></article>
-        <article class="t-card reveal d2"><span class="flag">Sample</span><div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div><blockquote>“From quote requests to job scheduling, the whole process is joined up. Customers get faster answers and we spend our evenings with family, not paperwork.”</blockquote><div class="who"><div class="av">DW</div><div><b>Owner</b><span>Home services company, Glasgow</span></div></div></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container faq-wrap">
-      <div class="section-head reveal" style="margin-bottom:0">
-        <span class="kicker">FAQ</span>
-        <h2>Questions business owners ask us.</h2>
-        <p>Can't find what you're looking for? Email us at <a href="mailto:hello@nextstepautomate.com" style="color:var(--teal-ink);font-weight:700">hello@nextstepautomate.com</a>.</p>
-        <a class="btn btn-navy" href="#contact" style="margin-top:26px">Book a free demo</a>
-      </div>
-      <div class="faq-list reveal d1">
-        <details class="faq" open><summary>What kind of tasks can you automate?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Almost anything that's repetitive and rules-based: lead capture and follow-up, data entry between systems, invoice processing and chasing, appointment booking, reporting, onboarding, email triage and customer FAQs. With AI agents, we can also handle tasks that need reading, summarising or drafting.</div></details>
-        <details class="faq"><summary>How much does it cost?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Every business is different, so we don't sell one-size-fits-all packages. After a free audit call, we send a fixed-scope proposal with a clear price and timeline – no surprises. Book a demo and we'll show you exactly what's possible for your budget.</div></details>
-        <details class="faq"><summary>How long does a project take?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Simple workflows can be live within one to two weeks. Larger, multi-system automations or custom AI agents typically take three to six weeks, depending on scope. We always start with quick wins so you see value early.</div></details>
-        <details class="faq"><summary>Do I need any technical knowledge?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">None at all. We handle the design, build, testing and hosting. You'll get simple documentation and training so your team knows how everything works and what to do if anything needs attention.</div></details>
-        <details class="faq"><summary>Is my data secure? What about GDPR?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Yes. We design every workflow around UK GDPR principles: we only touch the data each process needs, store credentials securely, use reputable providers and keep a human approval step for sensitive actions. We're happy to work within your existing data-protection policies.</div></details>
-        <details class="faq"><summary>Will AI replace my staff?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Our aim is to remove the repetitive work, not the people. Automation frees your team to focus on customers, sales and decisions that need a human – which is usually where they add the most value.</div></details>
-        <details class="faq"><summary>Do you only work with UK businesses?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">The UK is our main focus, but we work with businesses worldwide. Calls, delivery and support are arranged around your time zone.</div></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="container contact-grid">
-      <div class="reveal">
-        <span class="kicker" style="color:var(--cyan-2)">Get in touch</span>
-        <h2>Book your free automation demo.</h2>
-        <p class="intro">Tell us a little about your business and the tasks slowing you down. We'll come back within one business day to arrange a call.</p>
-        <a class="contact-email" href="mailto:hello@nextstepautomate.com?subject=Automation%20enquiry">
-          <span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <span><small>Prefer email? Contact us on</small><b>hello@nextstepautomate.com</b></span>
-        </a>
-        <ul class="next-steps">
-          <li><span class="n">1</span><div><b>We review your enquiry</b>and look at where automation could help most.</div></li>
-          <li><span class="n">2</span><div><b>Free 30-minute call</b>to walk through your processes and tools.</div></li>
-          <li><span class="n">3</span><div><b>Your automation blueprint</b>with a clear, fixed-scope proposal.</div></li>
-        </ul>
-      </div>
-      <form class="form reveal d1" id="contactForm" data-endpoint="https://script.google.com/macros/s/AKfycbxdxnnkMb_35V6l8-z1Xlcg-TuW-Q2Z6aAKQw0Q5hltdXUvE1nVmT8TB8iY9VKY7Dn0-w/exec" novalidate>
-        <div class="form-body">
-          <h3>Request a demo or send us a message</h3>
-          <p>Takes less than a minute. Fields marked * are required.</p>
-          <div class="fields">
-            <div class="field"><label for="fName">Full name *</label><input id="fName" name="name" autocomplete="name" required /><span class="err">Please enter your name.</span></div>
-            <div class="field"><label for="fEmail">Work email *</label><input id="fEmail" name="email" type="email" autocomplete="email" required /><span class="err">Please enter a valid email.</span></div>
-            <div class="field"><label for="fCompany">Company *</label><input id="fCompany" name="company" autocomplete="organization" required /><span class="err">Please enter your company name.</span></div>
-            <div class="field"><label for="fPhone">Phone <span class="opt">(optional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" /></div>
-            <div class="field"><label for="fType">I'm interested in *</label>
-              <select id="fType" name="interest" required>
-                <option value="">Select an option</option>
-                <option>Booking a free demo / automation audit</option>
-                <option>Custom AI agent</option>
-                <option>Workflow automation</option>
-                <option>Lead &amp; sales automation</option>
-                <option>AI chat &amp; customer support</option>
-                <option>Document &amp; data processing</option>
-                <option>Reporting &amp; dashboards</option>
-                <option>Something else</option>
-              </select><span class="err">Please choose an option.</span></div>
-            <div class="field"><label for="fSize">Company size <span class="opt">(optional)</span></label>
-              <select id="fSize" name="size"><option value="">Select</option><option>1–10 employees</option><option>11–50 employees</option><option>51–200 employees</option><option>200+ employees</option></select></div>
-            <div class="field full"><label for="fMsg">What would you like to automate? *</label><textarea id="fMsg" name="message" required placeholder="e.g. We spend hours each week copying enquiries from our website into our CRM and sending follow-up emails…"></textarea><span class="err">Please tell us a little about your needs.</span></div>
-            <label class="consent"><input type="checkbox" id="fConsent" name="consent" value="Yes" required /> <span>I agree to NextStep Automate contacting me about my enquiry. We'll never share your details. *</span></label>
-          </div>
-          <div class="form-foot">
-            <small>We usually reply within one business day.</small>
-            <button class="btn btn-navy" type="submit" id="sendBtn">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </div>
-        </div>
-        <div class="form-success" role="status">
-          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <h3>Thanks – we've got it!</h3>
-          <p id="successMsg">We'll be in touch within one business day. You can also reach us any time at hello@nextstepautomate.com.</p>
-        </div>
-      </form>
-    </div>
-  </section>
+<section class="library-band" id="templates"><div class="container"><div><span class="kicker">Workflow library</span><h2>Find a starting point for your next build.</h2><p>Browse 278 n8n templates. Download the JSON or ask our team to adapt a workflow for your business.</p></div><a class="btn btn-navy" href="workflows/index.html">Browse workflows</a></div></section>
+<!-- FAQ -->
+<section id="client-feedback" aria-labelledby="feedback-title"><div class="container feedback-inner"><div><h2 id="feedback-title">Worked with NextStep Automate?</h2><p>Tell us which workflow we built for you and what changed for your team.</p></div><a class="btn btn-outline" href="mailto:hello@nextstepautomate.com?subject=Feedback%20on%20our%20workflow">Share your feedback</a></div></section>
+<section id="faq">
+<div class="container faq-wrap">
+<div class="section-head reveal" style="margin-bottom:0">
+<span class="kicker">FAQ</span>
+<h2>Questions business owners ask us.</h2>
+<p>Can't find what you're looking for? Email us at <a href="mailto:hello@nextstepautomate.com" style="color:var(--teal-ink);font-weight:700">hello@nextstepautomate.com</a>.</p>
+<a class="btn btn-navy" href="services/custom-ai-agents.html#contactForm" style="margin-top:26px">Book a free demo</a>
+</div>
+<div class="faq-list reveal d1">
+<details class="faq" open=""><summary>What kind of tasks can you automate?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">Almost anything that's repetitive and rules-based: lead capture and follow-up, data entry between systems, invoice processing and chasing, appointment booking, reporting, onboarding, email triage and customer FAQs. With AI agents, we can also handle tasks that need reading, summarising or drafting.</div></details>
+<details class="faq"><summary>How much does it cost?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">Every business is different, so we don't sell one-size-fits-all packages. After a free audit call, we send a fixed-scope proposal with a clear price and timeline – no surprises. Book a demo and we'll show you exactly what's possible for your budget.</div></details>
+<details class="faq"><summary>How long does a project take?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">Simple workflows can be live within one to two weeks. Larger, multi-system automations or custom AI agents typically take three to six weeks, depending on scope. We always start with quick wins so you see value early.</div></details>
+<details class="faq"><summary>Do I need any technical knowledge?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">None at all. We handle the design, build, testing and hosting. You'll get simple documentation and training so your team knows how everything works and what to do if anything needs attention.</div></details>
+<details class="faq"><summary>Is my data secure? What about GDPR?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">Yes. We design every workflow around UK GDPR principles: we only touch the data each process needs, store credentials securely, use reputable providers and keep a human approval step for sensitive actions. We're happy to work within your existing data-protection policies.</div></details>
+<details class="faq"><summary>Will AI replace my staff?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">Our aim is to remove the repetitive work, not the people. Automation frees your team to focus on customers, sales and decisions that need a human – which is usually where they add the most value.</div></details>
+<details class="faq"><summary>Do you only work with UK businesses?<span class="pm"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></summary><div class="ans">The UK is our main focus, but we work with businesses worldwide. Calls, delivery and support are arranged around your time zone.</div></details>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container contact-grid">
+<div class="reveal">
+<span class="kicker" style="color:var(--cyan-2)">Get in touch</span>
+<h2>Book your free automation demo.</h2>
+<p class="intro">Tell us a little about your business and the tasks slowing you down. We'll come back within one business day to arrange a call.</p>
+<a class="contact-email" href="mailto:hello@nextstepautomate.com?subject=Automation%20enquiry">
+<span class="ei"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg></span>
+<span><small>Prefer email? Contact us on</small><b>hello@nextstepautomate.com</b></span>
+</a>
+<ul class="next-steps">
+<li><span class="n">1</span><div><b>We review your enquiry</b>and look at where automation could help most.</div></li>
+<li><span class="n">2</span><div><b>Free 30-minute call</b>to walk through your processes and tools.</div></li>
+<li><span class="n">3</span><div><b>Your automation blueprint</b>with a clear, fixed-scope proposal.</div></li>
+</ul>
+</div>
+<div class="consult-card"><span class="kicker">Free consultation</span><h3>Walk us through one workflow.</h3><p>Tell us which tools your team uses and where the handoffs slow you down. We’ll arrange a 30-minute call to explore an implementation.</p><a class="btn btn-cyan" href="services/custom-ai-agents.html#contactForm">Book a free demo</a></div>
+</div>
+</section>
 </main>
-
 <footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="assets/logo.png" alt="NextStep Automate" width="320" height="137" loading="lazy" />
-        <p>AI agents and workflow automation that help UK business owners cut admin, respond faster and grow without adding overheads.</p>
-        <div class="socials">
-          <a href="#" aria-label="NextStep Automate on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-          <a href="#" aria-label="NextStep Automate on YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a>
-          <a href="#" aria-label="NextStep Automate on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="#" aria-label="NextStep Automate on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.4 2 9.6 4.7 9.6 6.5v2H7.5V12h2.1v10H14V12h3l.4-3.5z"/></svg></a>
-        </div>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href="services/custom-ai-agents.html">Custom AI agents</a></li>
-          <li><a href="services/workflow-automation.html">Workflow automation</a></li>
-          <li><a href="services/lead-sales-automation.html">Lead &amp; sales automation</a></li>
-          <li><a href="services/ai-chat-customer-support.html">AI chat &amp; support</a></li>
-          <li><a href="services/document-data-processing.html">Document &amp; data processing</a></li>
-          <li><a href="services/reporting-dashboards.html">Reporting &amp; dashboards</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul><li><a href="#demo">Use cases</a></li><li><a href="#process">How it works</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:hello@nextstepautomate.com">hello@nextstepautomate.com</a></li>
-          <li>Serving the UK &amp; businesses worldwide</li>
-          <li><a href="#contact" style="color:var(--cyan);font-weight:600">Book a free demo →</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="yr">2026</span> NextStep Automate. A NextStep Outsourcing company. All rights reserved.</span>
-      <span>nextstepautomate.com</span>
-    </div>
-  </div>
+<div class="container">
+<div class="foot-grid">
+<div class="foot-brand">
+<img alt="NextStep Automate" height="137" loading="lazy" src="assets/logo.png" width="320"/>
+<p>AI agents and workflow automation that help UK business owners cut admin, respond faster and grow without adding overheads.</p>
+<div class="socials"><a aria-label="NextStep Automate on LinkedIn" href="https://www.linkedin.com/company/nextstepautomate/" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45H16.9v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V8.99h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.26 2.37 4.26 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V8.99h3.56z"/></svg></a>
+<a aria-label="NextStep Automate on YouTube" href="https://www.youtube.com/@NextStepAutomate/" title="YouTube"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"></path></svg></a>
+<a aria-label="NextStep Automate on Instagram" href="https://www.instagram.com/nextstepautomate/" title="Instagram"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1"></circle></svg></a>
+</div>
+</div>
+<div>
+<h4>Services</h4>
+<ul>
+<li><a href="services/custom-ai-agents.html">Custom AI agents</a></li>
+<li><a href="services/workflow-automation.html">Workflow automation</a></li>
+<li><a href="services/lead-sales-automation.html">Lead &amp; sales automation</a></li>
+<li><a href="services/ai-chat-customer-support.html">AI chat &amp; support</a></li>
+<li><a href="services/document-data-processing.html">Document &amp; data processing</a></li>
+<li><a href="services/reporting-dashboards.html">Reporting &amp; dashboards</a></li>
+</ul>
+</div>
+<div>
+<h4>Company</h4>
+<ul><li><a href="#demo">Use cases</a></li><li><a href="#process">How it works</a></li><li><a href="workflows/index.html">Workflows</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
+</div>
+<div>
+<h4>Contact</h4>
+<ul>
+<li><a href="mailto:hello@nextstepautomate.com">hello@nextstepautomate.com</a></li>
+<li>Serving the UK &amp; businesses worldwide</li>
+<li><a href="services/custom-ai-agents.html#contactForm" style="color:var(--cyan);font-weight:600">Book a free demo</a></li>
+</ul>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© <span id="yr">2026</span> NextStep Automate. A NextStep Outsourcing company. All rights reserved.</span>
+<span>nextstepautomate.com</span>
+</div>
+</div>
 </footer>
 
-<!-- Floating Nova companion + ambient app logos (desktop) -->
-<div id="ambient" aria-hidden="true"><svg id="ambientSvg"></svg></div>
-<div id="novaFloat" role="button" tabindex="0" aria-label="Open Nova assistant"><span class="badge"></span></div>
-<div class="nova-panel" id="novaPanel" role="dialog" aria-label="Nova assistant">
-  <header>
-    <div class="mini" id="novaMini"></div>
-    <div><b>Nova</b><span>NextStep's AI assistant</span></div>
-    <button class="close" id="novaClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </header>
-  <div class="msg">Hi, I'm Nova 👋 I help businesses automate the boring stuff. What would you like to do?</div>
-  <div class="acts">
-    <a class="primary" href="#contact" data-close>Book a free demo <span>→</span></a>
-    <a href="#demo" data-close>See a workflow in action <span>→</span></a>
-    <a href="#savings" data-close>Estimate my savings <span>→</span></a>
-    <a href="mailto:hello@nextstepautomate.com?subject=Automation%20enquiry">Email hello@nextstepautomate.com <span>→</span></a>
-  </div>
-</div>
-
-<script src="assets/site.js" defer></script>
+<script defer="" src="assets/site.js"></script>
 </body>
 </html>
